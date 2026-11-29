@@ -1,0 +1,16 @@
+# Bare-metal (no Docker) systemd unit. Adjust paths, then:
+#   sudo cp deploy/vc-attendance.service /etc/systemd/system/
+#   sudo systemctl enable --now vc-attendance
+[Unit]
+Description=VC QR Attendance middleware
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/vc-qr-attendance/middleware
+EnvironmentFile=/opt/vc-qr-attendance/middleware/.env
+ExecStart=/opt/vc-qr-attendance/middleware/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target

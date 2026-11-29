@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="760" viewBox="0 0 1060 760" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1060" height="760" fill="#f8fafc"/>
+  <text x="530" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f172a">Kiosk feedback states</text>
+
+  <!-- Big primary: Welcome / Present -->
+  <g transform="translate(60,70)">
+    <rect width="520" height="620" rx="24" fill="#0f172a"/>
+    <text x="34" y="52" font-size="19" fill="#ffffff" font-weight="bold">Front Entrance iPad</text>
+    <text x="34" y="78" font-size="14" fill="#94a3b8">Monday, September 14, 2026</text>
+    <text x="486" y="66" text-anchor="end" font-size="34" fill="#ffffff" font-weight="bold">8:02:14</text>
+    <!-- mode toggle -->
+    <g transform="translate(130,104)">
+      <rect width="260" height="48" rx="24" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+      <rect width="130" height="48" rx="24" fill="#16a34a"/>
+      <text x="65" y="31" text-anchor="middle" font-size="17" fill="#ffffff" font-weight="bold">Arrival</text>
+      <text x="195" y="31" text-anchor="middle" font-size="17" fill="#94a3b8">Departure</text>
+    </g>
+    <!-- scan frame -->
+    <rect x="160" y="182" width="200" height="200" rx="20" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-opacity="0.9"/>
+    <text x="260" y="416" text-anchor="middle" font-size="17" fill="#e2e8f0">Hold your badge inside the frame</text>
+    <!-- success banner -->
+    <g transform="translate(40,456)">
+      <rect width="440" height="120" rx="20" fill="#16a34a"/>
+      <circle cx="58" cy="60" r="30" fill="none" stroke="#ffffff" stroke-width="5"/>
+      <path d="M44,60 l10,11 l20,-24" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="104" y="52" font-size="27" fill="#ffffff" font-weight="bold">Welcome, Alex!</text>
+      <text x="104" y="86" font-size="18" fill="#dcfce7">Present • 8:02 AM</text>
+    </g>
+  </g>
+
+  <!-- Right column: compact variants -->
+  <g transform="translate(620,80)">
+    <!-- Late -->
+    <g>
+      <rect width="380" height="120" rx="18" fill="#ea580c"/>
+      <circle cx="52" cy="60" r="26" fill="none" stroke="#fff" stroke-width="5"/>
+      <path d="M52,44 v18 l12,8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <text x="92" y="52" font-size="24" fill="#fff" font-weight="bold">Welcome, Maria!</text>
+      <text x="92" y="84" font-size="16" fill="#ffedd5">Late • 8:40 AM</text>
+    </g>
+    <!-- Departed -->
+    <g transform="translate(0,150)">
+      <rect width="380" height="120" rx="18" fill="#ea580c"/>
+      <path d="M38,44 h28 v32 h-28 z M66,54 h14 l-7,-10 z M66,76 l7,10 h-14 z" fill="#fff"/>
+      <text x="92" y="52" font-size="24" fill="#fff" font-weight="bold">Goodbye, Ethan!</text>
+      <text x="92" y="84" font-size="16" fill="#ffedd5">Departed • 3:05 PM</text>
+    </g>
+    <!-- Duplicate -->
+    <g transform="translate(0,300)">
+      <rect width="380" height="120" rx="18" fill="#2563eb"/>
+      <circle cx="52" cy="60" r="26" fill="none" stroke="#fff" stroke-width="5"/>
+      <text x="52" y="70" text-anchor="middle" font-size="34" fill="#fff" font-weight="bold">i</text>
+      <text x="92" y="52" font-size="22" fill="#fff" font-weight="bold">Already recorded</text>
+      <text x="92" y="84" font-size="16" fill="#dbeafe">Liam — no changes made</text>
+    </g>
+    <!-- Offline -->
+    <g transform="translate(0,450)">
+      <rect width="380" height="120" rx="18" fill="#0d9488"/>
+      <path d="M38,70 a24,24 0 0 1 48,0" fill="none" stroke="#fff" stroke-width="5"/>
+      <path d="M62,56 v22 m-9,-9 l9,9 l9,-9" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="100" y="52" font-size="22" fill="#fff" font-weight="bold">Scan saved</text>
+      <text x="100" y="84" font-size="15" fill="#ccfbf1">Will sync when the connection returns</text>
+    </g>
+  </g>
+</svg>

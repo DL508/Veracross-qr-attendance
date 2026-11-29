@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance Dashboard — Demo</title>
+<style>
+ :root{--bg:#f1f5f9;--card:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0}
+ @media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#111a2e;--ink:#e2e8f0;--muted:#94a3b8;--line:#24314d}}
+ *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:20px}
+ h1{font-size:20px;margin:0 0 2px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+ .tag{background:#16a34a;color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+ .cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+ .c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:120px}
+ .c .n{font-size:28px;font-weight:700}.c .l{color:var(--muted);font-size:12px}
+ .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+ input,select{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:14px}
+ table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}
+ th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+ .pill{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+ .Present,.Re-entry{background:#16a34a}.Late{background:#ea580c}.Departed,.Departed-Early{background:#f59e0b;color:#1f2937}
+ .Absent{background:#dc2626}.Not-in-yet{background:#64748b}
+ .trail{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+</style></head><body>
+ <h1>Attendance — Live <span class="tag">DEMO</span></h1>
+ <p class="sub">Standalone preview with sample data (no server). The real dashboard at
+   <code>/admin/dashboard</code> auto-refreshes every 20s from your middleware.</p>
+ <div class="cards" id="cards"></div>
+ <div class="tools">
+   <input id="q" placeholder="Search name or ID…" oninput="render()">
+   <select id="g" onchange="render()"><option value="">All grades</option></select>
+   <select id="s" onchange="render()">
+     <option value="">All statuses</option><option>Present</option><option>Late</option>
+     <option>Departed</option><option>Departed Early</option><option>Re-entry</option>
+     <option>Absent</option><option>Not in yet</option></select>
+ </div>
+ <table><thead><tr><th>Student</th><th>Grade</th><th>Status</th><th>In?</th><th>Timeline</th></tr></thead>
+ <tbody id="rows"></tbody></table>
+<script>
+const DATA={date:"2026-09-14",in_building:3,total:8,
+ counts:{Present:3,Late:1,"Departed Early":1,Departed:1,Absent:2},
+ students:[
+  {person_id:"10231",name:"Alex Johnson",grade:"7",status:"Present",in_building:true,trail:"IN 7:58 AM"},
+  {person_id:"10232",name:"Maria Santos",grade:"7",status:"Late",in_building:true,trail:"IN 8:40 AM"},
+  {person_id:"10233",name:"Ethan Kim",grade:"8",status:"Departed Early",in_building:false,trail:"IN 8:05 AM · OUT 1:00 PM"},
+  {person_id:"10234",name:"Priya Patel",grade:"8",status:"Absent",in_building:false,trail:""},
+  {person_id:"10235",name:"Liam O'Connor",grade:"6",status:"Present",in_building:true,trail:"IN 8:10 AM · OUT 11:30 AM · IN 12:45 PM"},
+  {person_id:"10236",name:"Sofia Rossi",grade:"6",status:"Departed",in_building:false,trail:"IN 8:12 AM · OUT 3:02 PM"},
+  {person_id:"10237",name:"Noah Williams",grade:"9",status:"Absent",in_building:false,trail:""},
+  {person_id:"10238",name:"Yuki Tanaka",grade:"9",status:"Present",in_building:true,trail:"IN 8:03 AM"},
+ ]};
+function cards(){const c=DATA.counts,order=['Present','Late','Re-entry','Departed','Departed Early','Absent','Not in yet'];
+ document.getElementById('cards').innerHTML=[
+  `<div class="c"><div class="n">${DATA.in_building}</div><div class="l">In building</div></div>`,
+  `<div class="c"><div class="n">${DATA.total}</div><div class="l">On roster</div></div>`]
+  .concat(order.filter(k=>c[k]).map(k=>`<div class="c"><div class="n">${c[k]}</div><div class="l">${k}</div></div>`)).join('');}
+function render(){const q=document.getElementById('q').value.toLowerCase(),
+  g=document.getElementById('g').value,s=document.getElementById('s').value;
+ const rows=DATA.students.filter(x=>(!q||x.name.toLowerCase().includes(q)||x.person_id.includes(q))&&(!g||x.grade===g)&&(!s||x.status===s));
+ document.getElementById('rows').innerHTML=rows.map(x=>{const cls=x.status.replace(/ /g,'-');
+  return `<tr><td>${x.name}</td><td>${x.grade}</td><td><span class="pill ${cls}">${x.status}</span></td>
+   <td>${x.in_building?'✅':''}</td><td class="trail">${x.trail||''}</td></tr>`;}).join('');}
+const gs=[...new Set(DATA.students.map(s=>s.grade))].sort();
+document.getElementById('g').innerHTML='<option value="">All grades</option>'+gs.map(g=>`<option>${g}</option>`).join('');
+cards();render();
+</script></body></html>

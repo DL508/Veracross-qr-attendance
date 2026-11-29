@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="440" viewBox="0 0 1060 440" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1060" height="440" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 Z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Student badge -->
+  <g transform="translate(40,150)">
+    <rect width="150" height="150" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+    <g transform="translate(35,30)" fill="#0f172a">
+      <rect x="0" y="0" width="80" height="80" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      <rect x="10" y="10" width="18" height="18"/><rect x="52" y="10" width="18" height="18"/><rect x="10" y="52" width="18" height="18"/>
+      <rect x="36" y="10" width="6" height="6"/><rect x="36" y="36" width="6" height="6"/><rect x="52" y="40" width="6" height="6"/><rect x="40" y="56" width="6" height="6"/><rect x="60" y="60" width="8" height="8"/>
+    </g>
+    <text x="75" y="135" text-anchor="middle" font-size="15" fill="#334155">Signed QR badge</text>
+  </g>
+
+  <!-- iPad kiosk -->
+  <g transform="translate(290,120)">
+    <rect width="180" height="200" rx="18" fill="#0f172a"/>
+    <rect x="12" y="12" width="156" height="176" rx="8" fill="#1e293b"/>
+    <rect x="30" y="34" width="120" height="90" rx="8" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="30" y="140" width="120" height="34" rx="8" fill="#16a34a"/>
+    <text x="90" y="162" text-anchor="middle" font-size="15" fill="#ffffff" font-weight="bold">Welcome!</text>
+    <circle cx="90" cy="200" r="4" fill="#64748b"/>
+    <text x="90" y="232" text-anchor="middle" font-size="16" fill="#0f172a" font-weight="bold">iPad kiosk app</text>
+    <text x="90" y="252" text-anchor="middle" font-size="12.5" fill="#64748b">SwiftUI · offline queue</text>
+  </g>
+
+  <!-- Middleware -->
+  <g transform="translate(560,120)">
+    <rect width="200" height="200" rx="14" fill="#ecfdf5" stroke="#0d9488" stroke-width="2"/>
+    <text x="100" y="40" text-anchor="middle" font-size="17" fill="#0f766e" font-weight="bold">Middleware</text>
+    <text x="100" y="60" text-anchor="middle" font-size="12.5" fill="#0f766e">(FastAPI · self-hosted)</text>
+    <g font-size="12.5" fill="#334155">
+      <text x="20" y="92">• verify badge signature</text>
+      <text x="20" y="116">• Present / Late / Early</text>
+      <text x="20" y="140">• real-time API write</text>
+      <text x="20" y="164">• offline heal + audit log</text>
+      <text x="20" y="188">• holds the VC credentials</text>
+    </g>
+  </g>
+
+  <!-- Veracross -->
+  <g transform="translate(850,150)">
+    <rect width="170" height="150" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="85" y="56" text-anchor="middle" font-size="18" fill="#1d4ed8" font-weight="bold">Veracross</text>
+    <text x="85" y="80" text-anchor="middle" font-size="13" fill="#1d4ed8">SIS</text>
+    <text x="85" y="108" text-anchor="middle" font-size="12.5" fill="#334155">Daily Attendance</text>
+    <text x="85" y="126" text-anchor="middle" font-size="12.5" fill="#334155">record (real time)</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="196" y1="225" x2="284" y2="220" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="240" y="208" text-anchor="middle" font-size="12" fill="#475569">scan</text>
+
+  <line x1="476" y1="220" x2="554" y2="220" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="515" y="206" text-anchor="middle" font-size="12" fill="#475569">HTTPS</text>
+  <text x="515" y="238" text-anchor="middle" font-size="11" fill="#94a3b8">device key</text>
+
+  <line x1="766" y1="220" x2="844" y2="222" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="805" y="206" text-anchor="middle" font-size="12" fill="#475569">OAuth2</text>
+  <text x="805" y="238" text-anchor="middle" font-size="11" fill="#94a3b8">API v3</text>
+
+  <text x="530" y="366" text-anchor="middle" font-size="14" fill="#64748b">Veracross credentials never leave the middleware — the iPad only holds a revocable per-device key.</text>
+  <text x="530" y="392" text-anchor="middle" font-size="13" fill="#94a3b8">Each scan commits synchronously (sub-second); brief outages queue and self-heal.</text>
+</svg>

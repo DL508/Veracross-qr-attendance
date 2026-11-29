@@ -1,0 +1,6 @@
+# Mark absentees + notify parents on school days at 10:15.
+# Edit the URL/key, then:  crontab -e  and paste this line.
+15 10 * * 1-5 curl -s -X POST "https://attendance.myschool.org/admin/absentee-sweep?key=YOUR_ADMIN_KEY" > /dev/null
+
+# Flush any deferred scans every 5 minutes (safety net after a Veracross blip).
+*/5 * * * * curl -s -X POST "https://attendance.myschool.org/admin/reconcile?key=YOUR_ADMIN_KEY" > /dev/null

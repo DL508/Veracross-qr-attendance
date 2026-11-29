@@ -1,0 +1,40 @@
+# One-command self-hosting for the attendance middleware.
+#
+#   1. cp middleware/.env.example middleware/.env   &&  edit it
+#   2. docker compose up -d
+#   3. middleware is live on http://SERVER:8000  (health: /api/health)
+#
+# For public HTTPS, uncomment the `caddy` service and set DOMAIN + the Caddyfile.
+services:
+  middleware:
+    build: ./middleware
+    container_name: vc-attendance
+    restart: unless-stopped
+    env_file: ./middleware/.env
+    ports:
+      - "8000:8000"
+    volumes:
+      - attendance-data:/data            # persists the local audit DB
+      # - ./roster.csv:/app/roster.csv:ro # mount a roster for the dashboard/absentees
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Optional: automatic HTTPS via Caddy. Set DOMAIN in the environment and
+  # create ./Caddyfile with:   ${DOMAIN} { reverse_proxy middleware:8000 }
+  # caddy:
+  #   image: caddy:2
+  #   restart: unless-stopped
+  #   depends_on: [middleware]
+  #   ports: ["80:80", "443:443"]
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile:ro
+  #     - caddy-data:/data
+  #     - caddy-config:/config
+
+volumes:
+  attendance-data:
+  # caddy-data:
+  # caddy-config:

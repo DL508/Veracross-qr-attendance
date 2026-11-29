@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1060" height="470" fill="#ffffff"/>
+  <defs>
+    <marker id="a2" markerWidth="11" markerHeight="11" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#334155"/></marker>
+  </defs>
+  <text x="530" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">A single scan, end to end (real time)</text>
+
+  <!-- lanes -->
+  <g font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">
+    <text x="130" y="78">Student</text>
+    <text x="400" y="78">iPad kiosk</text>
+    <text x="670" y="78">Middleware</text>
+    <text x="930" y="78">Veracross API</text>
+  </g>
+  <g stroke="#e2e8f0" stroke-width="2">
+    <line x1="130" y1="92" x2="130" y2="420"/>
+    <line x1="400" y1="92" x2="400" y2="420"/>
+    <line x1="670" y1="92" x2="670" y2="420"/>
+    <line x1="930" y1="92" x2="930" y2="420"/>
+  </g>
+
+  <g font-size="13" fill="#334155">
+    <line x1="130" y1="120" x2="398" y2="120" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="264" y="112" text-anchor="middle">scan badge</text>
+
+    <line x1="400" y1="160" x2="668" y2="160" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="534" y="152" text-anchor="middle">POST /api/scan  (device key)</text>
+
+    <text x="670" y="196" text-anchor="middle" font-size="12" fill="#0f766e">verify HMAC · compute status</text>
+
+    <line x1="670" y1="224" x2="928" y2="224" stroke="#334155" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="800" y="216" text-anchor="middle">create / update record</text>
+
+    <line x1="930" y1="262" x2="672" y2="262" stroke="#16a34a" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="800" y="254" text-anchor="middle" fill="#16a34a">201 + record id (committed)</text>
+
+    <line x1="668" y1="300" x2="402" y2="300" stroke="#16a34a" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="534" y="292" text-anchor="middle" fill="#16a34a">200 ok · status · sync_ms</text>
+
+    <line x1="398" y1="338" x2="132" y2="338" stroke="#16a34a" stroke-width="2" marker-end="url(#a2)"/>
+    <text x="264" y="330" text-anchor="middle" fill="#16a34a">"Welcome, Alex! Present"</text>
+  </g>
+
+  <rect x="330" y="372" width="620" height="60" rx="12" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="640" y="398" text-anchor="middle" font-size="14" fill="#166534" font-weight="bold">The reply waits for Veracross to confirm — so the record is live the instant the student sees it.</text>
+  <text x="640" y="420" text-anchor="middle" font-size="12.5" fill="#15803d">Typical round-trip under one second. No 24-hour batch. Brief outages queue and auto-reconcile.</text>
+</svg>
