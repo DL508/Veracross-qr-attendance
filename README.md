@@ -21,7 +21,7 @@
 </sub></p>
 
 <p align="center">
-  <a href="https://DL508.github.io/vc-qr-attendance/"><b>▶ Live Demo</b></a> ·
+  <a href="https://dl508.github.io/Veracross-qr-attendance/"><b>▶ Live Demo</b></a> ·
   <a href="#quick-start"><b>Quick Start</b></a> ·
   <a href="docs/SETUP_GUIDE.md"><b>Setup Guide</b></a> ·
   <a href="#why-i-built-this"><b>Why</b></a>
